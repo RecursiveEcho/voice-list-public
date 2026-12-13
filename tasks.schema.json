@@ -1,0 +1,7 @@
+{
+  "type":"object","additionalProperties":false,"required":["tasks"],
+  "properties":{"tasks":{"type":"array","items":{
+    "type":"object","additionalProperties":false,"required":["title","due","urgent"],
+    "properties":{"title":{"type":"string"},"due":{"type":["string","null"]},"urgent":{"type":"boolean"}}
+  }}}
+}

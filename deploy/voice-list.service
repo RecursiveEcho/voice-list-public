@@ -1,0 +1,21 @@
+[Unit]
+Description=Personal voice list
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/voice-list
+ExecStart=%h/voice-list/.venv/bin/python server.py
+EnvironmentFile=%h/voice-list/.env
+Environment=CODEX_HOME=%h/voice-list/data/codex
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+Restart=on-failure
+RestartSec=5
+MemoryMax=1500M
+CPUQuota=160%
+Nice=5
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up the personal voice list locally
+
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory=%h/voice-list/data
+ExecStart=/usr/bin/python3 -c "import sqlite3; from datetime import date; sqlite3.connect('file:tasks.sqlite3?mode=ro',uri=True).backup(sqlite3.connect(f'backup-{date.today().weekday()}.sqlite3'))"

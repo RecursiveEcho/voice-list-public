@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-build="__WEB_BUILD__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafbf9">
+<title>随口记</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="microphone" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></symbol>
+ <symbol id="type" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12.3h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15.6h8"/></symbol>
+ <symbol id="devices" viewBox="0 0 24 24"><path d="M10 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1M7 21h3m-2-4v4"/><rect x="13" y="9" width="9" height="13" rx="1.8"/><path d="M17 19h1"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c6-5 9 5 15 0v11c-6 5-9-5-15 0"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4m-14 3h18"/></symbol>
+</svg>
+<header>
+ <div class="brand"><img src="icon.svg" alt="" width="32" height="32">随口记</div>
+ <div class="tools">
+ <a id="updateApp" href="#" hidden>检查更新</a>
+ <button id="connect" hidden><svg aria-hidden="true"><use href="#devices"/></svg><span>我的设备</span></button>
+ </div>
+</header>
+<main>
+ <p id="boot" class="muted" role="status">正在连接清单…</p>
+ <section id="gate" hidden>
+  <h1>连接这台设备</h1>
+  <p>在已登录的设备上打开「我的设备」或「已配对」，<br>生成连接码，在这里输入 8 位数字。</p>
+  <form id="login">
+   <input id="code" inputmode="numeric" autocomplete="one-time-code" aria-label="连接码" placeholder="8 位连接码" required maxlength="8" pattern="[0-9]{8}">
+   <button class="primary">连接清单</button>
+  </form>
+  <p id="loginError" role="alert"></p>
+ </section>
+ <section id="board" hidden>
+  <div class="title"><h1>我的清单</h1><time id="today"></time></div>
+  <div class="tabs">
+    <nav aria-label="筛选任务">
+     <button data-tab="todo" aria-pressed="true">待办 <span></span></button>
+     <button data-tab="today" aria-pressed="false">今天 <span></span></button>
+     <button data-tab="done" aria-pressed="false">已完成 <span></span></button>
+    </nav>
+    <div id="status" role="status">同步中</div>
+  </div>
+  <div id="drafts"></div>
+  <div id="items"></div>
+  <div id="empty" hidden>
+   <svg class="wave" viewBox="0 0 224 78" aria-hidden="true">
+    <path d="M6 39h212" stroke="#e2e7f5" stroke-width="1"/>
+    <path d="M22 35v8m10-14v20m10-31v42m10-32v22m10-16v10m10-20v30m10-16v2m60-2v2m10-13v24m10-19v14m10-28v42m10-36v30m10-22v14m10-10v6" stroke="#b0c4f6" stroke-width="4"/>
+    <path d="M92 24v30m10-43v56m10-39v22m10-46v70m10-51v32" stroke="var(--accent)" stroke-width="5"/>
+   </svg>
+   <h2></h2><p></p>
+  </div>
+  <footer>
+   <div id="notice" hidden role="status"></div>
+   <div id="dock">
+    <div id="rest" class="row">
+     <button id="speak" class="primary"><svg><use href="#microphone"/></svg>说一段</button>
+     <button id="typeBtn" class="secondary"><svg><use href="#type"/></svg>打字</button>
+    </div>
+    <div id="recording" class="row" hidden>
+     <button id="cancelRec">取消</button>
+     <strong id="duration"></strong><div class="levels" aria-hidden="true"></div>
+     <button id="finish" class="primary"><svg><use href="#check"/></svg>说完了</button>
+    </div>
+    <form id="writer" hidden>
+     <textarea placeholder="写下要做的事，可以一次写多件" maxlength="2500" rows="3" aria-label="要做的事" required></textarea>
+     <div class="row"><button type="button" id="cancelText">取消</button>
+     <button type="button" id="single">记成一条</button><button class="primary">自动整理</button></div>
+    </form>
+    <div id="busy" class="row" hidden><div class="levels"></div><span id="stage" role="status"></span></div>
+    <div id="retry" class="row" hidden><button id="discard">放弃这次</button><button class="primary" id="resend">重新发送</button></div>
+   </div>
+  </footer>
+ </section>
+</main>
+<dialog id="edit">
+ <form id="editor">
+  <div class="row"><h2>编辑任务</h2><button type="button" class="icon close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <div class="editor-fields">
+  <label>要做的事<textarea rows="3" id="title" maxlength="500" required></textarea></label>
+  <div class="dates"><label>日期<input type="date" id="day"></label><label>时间<input type="time" id="clock"></label></div>
+  <div class="row"><label class="important"><input type="checkbox" id="urgent">重要</label><button type="button" id="noDue">清除时间</button></div>
+  <p role="alert"></p>
+  </div>
+  <div class="row"><button type="button" id="remove" class="danger">删除任务</button><button class="primary">保存</button></div>
+ </form>
+</dialog>
+<dialog id="confirmDelete" aria-labelledby="deleteHeading" aria-describedby="deleteTitle">
+ <h2 id="deleteHeading">删除这条任务？</h2>
+ <p id="deleteTitle"></p>
+ <p class="muted">所有设备都会同步删除，删除后无法恢复。</p>
+ <p role="alert" class="danger" id="deleteError"></p>
+ <div class="row"><button id="keepTask" autofocus>取消</button><button id="confirmRemove">确认删除</button></div>
+</dialog>
+<dialog id="updateDialog" aria-labelledby="releaseName">
+ <div class="row"><h2 id="releaseName"></h2><button class="icon close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <p id="releaseNotes"></p>
+ <p id="updateGuide">直接覆盖安装，无需卸载或重新配对。</p>
+ <p id="updateInfo" class="muted" role="status"></p>
+ <input type="text" id="manualLink" readonly hidden aria-label="下载地址">
+ <button id="copyLink" class="primary" hidden>复制更新链接</button>
+ <a id="downloadApk" class="primary" hidden>下载更新</a>
+</dialog>
+<dialog id="pair" aria-labelledby="pairTitle">
+ <div class="row"><h2 id="pairTitle">设备与配对</h2><button class="icon close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+ <div id="deviceSummary">
+  <div id="pairSuccess" hidden><svg aria-hidden="true"><use href="#check"/></svg>配对成功</div>
+  <p id="deviceHint"></p>
+  <dl id="deviceList"></dl>
+ </div>
+ <div id="invite" hidden>
+ <p id="pairHint">请在另一台设备扫码或输入下方连接码。</p>
+ <img id="qr" width="184" height="184" alt="一次性连接二维码">
+ <strong id="pin"></strong>
+ <p id="valid">5 分钟内有效，只能使用一次</p>
+ </div>
+ <div class="row"><button id="logout">退出登录</button><button class="secondary" id="refreshPin">刷新连接码</button></div>
+</dialog>
+</body>
+</html>

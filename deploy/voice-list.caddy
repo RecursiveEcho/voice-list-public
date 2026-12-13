@@ -1,0 +1,8 @@
+redir /voice-list /voice-list/ 308
+handle_path /voice-list/* {
+    header X-Robots-Tag "noindex, nofollow, noarchive"
+    header Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+    reverse_proxy 127.0.0.1:39176 {
+        header_up X-Real-IP {remote_host}
+    }
+}

@@ -1,0 +1,32 @@
+.env
+.env.*
+.DS_Store
+.venv/
+data/
+models/
+sandbox/
+latest.json
+*.tar.bz2
+output/
+__pycache__/
+.playwright-cli/
+
+# 私有登录、签名和个人清单
+随口记.html
+initial-session
+password
+*.p12
+*.keystore
+*.jks
+*.pem
+*.key
+*.pfx
+*.mobileprovision
+*.sqlite*
+*.db
+tasks.json
+
+# 客户端构建产物
+*.apk
+*.aab
+*.app/
